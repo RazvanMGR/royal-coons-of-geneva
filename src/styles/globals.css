@@ -1,0 +1,49 @@
+:root {
+  --ink: #0D0704;
+  --cream: #F5E6D3;
+  --rust: #6B2C0A;
+  --sage: #6B5B47;
+  --gold: #8B6914;
+  --terracotta: #4A2C17;
+  --brick: #2D1B0F;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+}
+
+/* Utility classes */
+.bg-cream {
+  background-color: var(--cream);
+}
+
+.text-ink {
+  color: var(--ink);
+}
+
+.text-rust {
+  color: var(--rust);
+}
+
+.border-ink-10 {
+  border-color: rgba(28, 27, 26, 0.1);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-ink text-cream rounded-full px-5 py-3 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ink transition-all duration-200;
+}
+
+.btn-ghost {
+  @apply border border-rust/30 hover:border-rust/50 text-ink rounded-full px-5 py-3 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-rust transition-all duration-200;
+}

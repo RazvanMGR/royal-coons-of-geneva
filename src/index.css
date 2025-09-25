@@ -1,0 +1,213 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Royal Coons Brand Colors - Palette ultra foncée */
+    --ink: 25 70% 4%;      /* #0D0704 - Café torréfié ultra foncé */
+    --cream: 35 60% 92%;   /* #F5E6D3 - Beige clair pour le texte */
+    --rust: 25 70% 25%;    /* #6B2C0A - Rouille ultra foncée */
+    --sage: 35 25% 35%;    /* #6B5B47 - Miel ultra foncé */
+
+    /* Semantic tokens based on brand palette */
+    --background: var(--cream);
+    --foreground: var(--ink);
+
+    --card: var(--cream);
+    --card-foreground: var(--ink);
+
+    --popover: var(--cream);
+    --popover-foreground: var(--ink);
+
+    --primary: var(--ink);
+    --primary-foreground: var(--cream);
+
+    --secondary: 45 20% 90%;
+    --secondary-foreground: var(--ink);
+
+    --muted: 35 15% 88%;
+    --muted-foreground: 20 8% 45%;
+
+    --accent: var(--rust);
+    --accent-foreground: var(--cream);
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: var(--cream);
+
+    --border: 35 15% 88%;
+    --input: 35 15% 88%;
+    --ring: var(--rust);
+
+    --radius: 1rem;
+
+    /* Additional warm colors */
+    --gold: 45 70% 30%;     /* #8B6914 - Ambre ultra foncé */
+    --amber: 35 25% 35%;    /* #6B5B47 - Miel ultra foncé */
+    --terracotta: 25 60% 20%; /* #4A2C17 - Terre cuite ultra foncée */
+    --brick: 20 70% 15%;    /* #2D1B0F - Brique ultra foncée */
+    
+    /* Status colors for kittens */
+    --status-available: var(--rust);
+    --status-reserved: var(--sage);
+    --status-adopted: var(--ink);
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--ink)), hsl(25 30% 15%));
+    --gradient-card: linear-gradient(145deg, hsl(var(--ink)) 0%, hsl(25 25% 20%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--rust)) 50%, hsl(var(--terracotta)) 100%);
+    --gradient-soft: linear-gradient(135deg, hsl(var(--ink)) 0%, hsl(25 20% 25%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Container */
+  .container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section spacing */
+  .section {
+    @apply py-16 lg:py-24;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .gradient-soft {
+    background: var(--gradient-soft);
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out;
+  }
+
+  .rotate-words {
+    animation: rotateWords 8s infinite;
+  }
+
+  /* Button hover effects */
+  .btn-hover-lift {
+    @apply transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  /* Underline animation for nav */
+  .nav-link {
+    @apply relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-ink after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+}
+
+@layer utilities {
+  /* Typography utilities */
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-anton {
+    font-family: 'Anton', sans-serif;
+  }
+
+  .font-oswald {
+    font-family: 'Oswald', sans-serif;
+  }
+
+  /* Text shadows for better readability on images */
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}

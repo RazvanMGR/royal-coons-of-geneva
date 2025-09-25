@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://royal-coons-geneva.vercel.app/sitemap.xml

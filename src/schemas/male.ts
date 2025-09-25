@@ -1,0 +1,118 @@
+import { defineType, defineField } from 'sanity';
+
+export const maleSchema = defineType({
+  name: 'male',
+  title: 'Mâle',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'nom',
+      title: 'Nom',
+      type: 'string',
+      validation: (Rule) => Rule.required().max(100),
+    }),
+    defineField({
+      name: 'couleur',
+      title: 'Couleur',
+      type: 'string',
+      validation: (Rule) => Rule.required().max(50),
+    }),
+    defineField({
+      name: 'dateNaissance',
+      title: 'Date de naissance',
+      type: 'date',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      rows: 4,
+      validation: (Rule) => Rule.required().max(500),
+    }),
+    defineField({
+      name: 'tests',
+      title: 'Tests de santé',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'HCM',
+          title: 'HCM',
+          type: 'boolean',
+          initialValue: false,
+        }),
+        defineField({
+          name: 'PKD',
+          title: 'PKD',
+          type: 'boolean',
+          initialValue: false,
+        }),
+        defineField({
+          name: 'SMA',
+          title: 'SMA',
+          type: 'boolean',
+          initialValue: false,
+        }),
+      ],
+    }),
+    defineField({
+      name: 'pedigree',
+      title: 'Pedigree',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({
+      name: 'achievements',
+      title: 'Récompenses',
+      type: 'array',
+      of: [{ type: 'string' }],
+    }),
+    defineField({
+      name: 'photos',
+      title: 'Photos',
+      type: 'array',
+      of: [
+        {
+          type: 'image',
+          options: {
+            hotspot: true,
+          },
+          fields: [
+            {
+              name: 'alt',
+              title: 'Texte alternatif',
+              type: 'string',
+            },
+          ],
+        },
+      ],
+      validation: (Rule) => Rule.required().min(1),
+    }),
+    defineField({
+      name: 'portees',
+      title: 'Portées',
+      type: 'array',
+      of: [
+        {
+          type: 'reference',
+          to: [{ type: 'litter' }],
+        },
+      ],
+    }),
+  ],
+  preview: {
+    select: {
+      title: 'nom',
+      subtitle: 'couleur',
+      media: 'photos.0',
+    },
+    prepare(selection) {
+      const { title, subtitle, media } = selection;
+      return {
+        title: title || 'Sans nom',
+        subtitle: subtitle || 'Pas de couleur',
+        media: media,
+      };
+    },
+  },
+});

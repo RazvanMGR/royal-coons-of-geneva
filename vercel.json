@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/webhook/sanity.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/webhook/sanity",
+      "destination": "/api/webhook/sanity"
+    }
+  ]
+}
